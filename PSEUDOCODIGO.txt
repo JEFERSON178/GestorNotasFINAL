@@ -1,0 +1,89 @@
+INICIO
+  crear lista cursos vacía
+  crear pila historial vacía
+
+  REPETIR
+    mostrar menú principal
+    leer opción
+
+    SI opción = 1 ENTONCES
+      pedir nombre de curso
+      validar nombre no vacío
+      pedir nota
+      validar nota entre 0 y 100
+      agregar curso {"nombre", "nota"} a cursos
+    FIN SI
+
+    SI opción = 2 ENTONCES
+      si cursos vacío -> mostrar mensaje
+      sino -> mostrar cada curso y nota
+    FIN SI
+
+    SI opción = 3 ENTONCES
+      si cursos vacío -> mensaje
+      sino -> calcular promedio = suma(notas)/cantidad
+      mostrar promedio con 2 decimales
+    FIN SI
+
+    SI opción = 4 ENTONCES
+      contar aprobados (nota >= 60)
+      reprobados = total - aprobados
+      mostrar contadores
+    FIN SI
+
+    SI opción = 5 ENTONCES
+      leer término de búsqueda
+      buscar linealmente términos parcialmente coincidentes (case-insensitive)
+      mostrar resultados o mensaje de no encontrado
+    FIN SI
+
+    SI opción = 6 ENTONCES
+      leer nombre exacto del curso
+      buscar índice por coincidencia exacta (ignorando mayúsculas)
+      si no encontrado -> mensaje
+      sino -> pedir nueva nota válida
+        actualizar nota
+        push a historial: "Se actualizó: nombre - anterior -> nueva"
+        mostrar confirmación
+    FIN SI
+
+    SI opción = 7 ENTONCES
+      leer nombre exacto del curso
+      buscar índice
+      si encontrado -> pedir confirmación (s/n)
+        si confirma -> eliminar curso y push a historial "Se eliminó: nombre - nota"
+    FIN SI
+
+    SI opción = 8 ENTONCES
+      aplicar ordenamiento burbuja por nota (descendente)
+      mostrar lista ordenada
+    FIN SI
+
+    SI opción = 9 ENTONCES
+      aplicar ordenamiento por inserción por nombre (A-Z)
+      mostrar lista ordenada
+    FIN SI
+
+    SI opción = 10 ENTONCES
+      pedir confirmar ordenar por nombre (A-Z)
+      si confirma -> ordenar por inserción
+      pedir nombre exacto
+      aplicar búsqueda binaria (requiere orden ascendente por nombre)
+      mostrar resultado o mensaje
+    FIN SI
+
+    SI opción = 11 ENTONCES
+      leer nombres hasta 'fin', encolar cada entrada
+      desencolar y procesar mostrando "Revisando: nombre"
+    FIN SI
+
+    SI opción = 12 ENTONCES
+      mostrar historial de cambios en orden inverso (LIFO)
+    FIN SI
+
+    SI opción = 13 ENTONCES
+      mostrar mensaje de despedida
+      salir del ciclo
+    FIN SI
+  HASTA QUE opción = 13
+FIN
